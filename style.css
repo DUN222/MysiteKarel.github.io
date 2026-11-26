@@ -1,0 +1,363 @@
+:root {
+  --bs-primary: #0f2a4a;
+  --bs-primary-rgb: 15, 42, 74;
+  --accent: #c9a227;
+  --accent-hover: #b08d1e;
+  --hero-gradient: linear-gradient(135deg, #0f2a4a 0%, #1e4e8c 55%, #c9a227 100%);
+
+  --ink: #1c2530;
+  --muted: #6b7785;
+  --surface: #ffffff;
+  --surface-soft: #f4f7fb;
+  --border: #e6ebf1;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 2px 8px rgba(15, 42, 74, 0.06);
+  --shadow-md: 0 10px 30px rgba(15, 42, 74, 0.10);
+  --shadow-lg: 0 20px 50px rgba(15, 42, 74, 0.16);
+}
+
+/* ===== Bootstrap переопределения ===== */
+.bg-primary {
+  background-color: var(--bs-primary) !important;
+}
+
+.btn-primary {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+.btn-primary:hover {
+  background-color: #081a2e;
+  border-color: #081a2e;
+}
+
+.table-primary {
+  --bs-table-bg: #eef2f7;
+  --bs-table-color: #0f2a4a;
+}
+
+/* ===== База ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.02em;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+/* ===== HERO ===== */
+.hero-section {
+  min-height: 70vh;
+  background: var(--hero-gradient);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.6;
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Стиль для картинки рукопожатия */
+.hero-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  border: 4px solid rgba(255, 255, 255, 0.15);
+  transform: perspective(1000px) rotateY(-5deg);
+  transition: transform 0.4s ease;
+}
+.hero-image:hover {
+  transform: perspective(1000px) rotateY(0deg) scale(1.02);
+}
+
+/* ===== Кнопки ===== */
+.btn-accent {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(201, 162, 39, 0.25);
+}
+
+.btn-accent:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(201, 162, 39, 0.35);
+}
+
+/* ===== Карточки акций ===== */
+.promo-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border) !important;
+}
+
+.promo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md) !important;
+  border-color: rgba(15, 42, 74, 0.15) !important;
+}
+
+.promo-card h5 {
+  color: var(--bs-primary);
+}
+
+.promo-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(15, 42, 74, 0.10), rgba(30, 78, 140, 0.10));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  transition: transform 0.25s ease;
+}
+
+.promo-card:hover .promo-icon {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.promo-icon i {
+  color: var(--bs-primary) !important;
+}
+
+/* Стиль для зеленой иллюстрации */
+.promo-main-img {
+  max-height: 220px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+}
+
+/* ===== Безопасность ===== */
+.security-item {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.security-item:hover {
+  border-color: var(--bs-primary);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-3px);
+}
+
+.security-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0f2a4a, #1e4e8c);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 6px 16px rgba(15, 42, 74, 0.25);
+}
+
+/* Стиль для картинки с ноутбуком */
+.security-img {
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+/* ===== Таблица курсов ===== */
+.rates-table {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.rates-table th,
+.rates-table td {
+  padding: 1rem 1.25rem;
+}
+
+.rates-table thead th {
+  background-color: #eef2f7 !important;
+  color: var(--bs-primary) !important;
+  font-weight: 600;
+  border-bottom: none;
+}
+
+.rates-table tbody tr:hover {
+  background: var(--surface-soft);
+}
+
+/* Стиль для картинки с монетами */
+.rates-img {
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+/* ===== Карта в футере ===== */
+.map-placeholder {
+  position: relative;
+  background: #0b1420;
+  min-height: 180px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.map-placeholder iframe {
+  min-height: 180px;
+}
+
+.map-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+/* ===== Навигация ===== */
+.navbar-brand {
+  font-size: 1.35rem;
+  letter-spacing: -0.3px;
+}
+
+.nav-link {
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== Страница регистрации ===== */
+.register-hero {
+  background: var(--hero-gradient);
+  min-height: 180px;
+  position: relative;
+  overflow: hidden;
+}
+
+.register-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.register-hero-img {
+  max-height: 120px;
+  width: auto;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+}
+
+.form-card {
+  border-radius: var(--radius-lg);
+  border: none;
+  box-shadow: var(--shadow-md);
+  background: var(--surface);
+}
+
+.form-control,
+.form-select {
+  border-radius: var(--radius-sm);
+  border-color: var(--border);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.2rem rgba(15, 42, 74, 0.15);
+}
+
+/* ===== Алерты ===== */
+.alert-primary {
+  background: #eef2f7;
+  border-color: #d6e0ec;
+  color: var(--bs-primary);
+  border-radius: var(--radius-md);
+}
+
+/* ===== Футер ===== */
+footer a {
+  transition: color 0.2s ease;
+}
+
+footer a:hover {
+  color: #fff !important;
+}
+
+/* ===== Скроллбар ===== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef2f7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c3cedd;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9fb0c6;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 767.98px) {
+  .hero-section {
+    min-height: 60vh;
+    text-align: center;
+  }
+
+  .hero-section .display-4 {
+    font-size: 2.2rem;
+  }
+
+  .btn-accent {
+    width: 100%;
+  }
+
+  .hero-image,
+  .promo-main-img,
+  .security-img,
+  .rates-img {
+    display: none; /* На телефонах скрываем тяжелые картинки */
+  }
+
+  .rates-table th,
+  .rates-table td {
+    padding: 0.75rem 0.85rem;
+    font-size: 0.9rem;
+  }
+}
